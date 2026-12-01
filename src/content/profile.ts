@@ -44,7 +44,7 @@ export const navItems: NavItem[] = [
 
 export const stats: Stat[] = [
   { value: '6', unit: '년차', label: '삼성SDS 재직' },
-  { value: '9', unit: '개+', label: '수행 프로젝트' },
+  { value: '10', unit: '개+', label: '수행 프로젝트' },
   { value: '2', unit: '개', label: '운영 중 개인 서비스' },
   { value: '5', unit: '개+', label: '경험한 기술 도메인' },
 ];
@@ -81,11 +81,19 @@ export const highlights: Highlight[] = [
 
 export const careers: Career[] = [
   {
-    period: '26.06 — 현재',
+    period: '26.09 — 현재',
+    client: '경영지원팀 AX 과제',
+    name: '손익조회분석 Agent',
+    role: 'AI Agent',
+    desc: '사람이 ERP 원장을 엑셀로 가공해 처리하던 손익 조회·분석을 AI Agent로 자동화했습니다. 경영지원팀과 C레벨 임원이 Knox Messenger로 "24년 영업이익이 가장 낮은 사업부 3개는?"처럼 묻고 답을 받습니다. 1차 조회 Agent는 26년 11월 파일럿을 오픈해 피드백을 반영하며 개선하고 있고, 2차 분석 Agent(손익 집계 → 분석 포인트 도출 → 세부 분석 → 보고서 작성)는 PoC 중입니다.',
+    tech: ['LangGraph', 'AI Agent', 'SCP', 'Knox Messenger'],
+  },
+  {
+    period: '26.06 — 26.08',
     client: 'MSP공통실행그룹',
     name: 'MG새마을금고 차세대 제안',
     role: '제안',
-    desc: 'MG새마을금고 계정계 차세대 프로젝트 제안 업무를 수행하고 있습니다.',
+    desc: 'MG새마을금고 계정계 차세대 프로젝트 제안 업무를 수행했습니다.',
     tech: ['제안', '아키텍처'],
   },
   {
