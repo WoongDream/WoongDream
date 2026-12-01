@@ -23,13 +23,14 @@ export type Cert = { name: string; date: string };
 export type Award = { text: string; href?: string; label?: string };
 
 export const hero = {
-  badge: '삼성SDS · FE 중심 풀스택 개발자',
-  titleLines: ['깊게 파고들고,', '끝까지 만들어내는', '개발자 박기웅입니다.'],
+  badge: '삼성SDS · FDE (Forward Deployed Engineer)',
+  titleLines: ['깊게 파고들고,', '끝까지 만들어내는', 'FDE 박기웅입니다.'],
   highlightName: '박기웅',
   lead: [
     '연세대 수학과를 졸업하고 삼성SDS에서 6년째 제품을 만들고 있습니다.',
-    '프론트엔드를 깊게 다루면서도 백엔드·인프라·신기술까지 직접 손으로 구현하며,',
+    '고객의 문제 곁에서 제품·인프라·AI Agent까지 직접 손으로 구현하며',
     '끝까지 책임지는 것을 좋아합니다.',
+    '이제는 현장의 문제를 AI로 풀어내는 FDE로 성장하고 있습니다.',
   ],
 } as const;
 
@@ -60,10 +61,10 @@ export const highlights: Highlight[] = [
     desc: '삼성커리어스 SW직무 인터뷰에 회사 대표로 참여했고, 2년 연속 상위 고과와 우수 그룹원 시상을 받았습니다.',
   },
   {
-    emoji: '⚡',
+    emoji: '🤖',
     tint: '#e0f5ff',
-    title: '프론트엔드 전문성',
-    desc: '케이뱅크 앱 공통팀에서 Anchor 역할을 맡아, 공통 컴포넌트 개발과 공통 인터랙션, a11y(접근성) 인증까지 직접 책임졌습니다.',
+    title: '현장에 닿는 AI Agent',
+    desc: 'LangGraph로 손익조회분석 Agent를 만들어 사내 메신저에 연동하고 파일럿을 오픈했습니다. Claude·Google Cloud 자격증을 취득했고, 사내 IT석사로 선발되어 AI 석사 과정을 밟습니다.',
   },
   {
     emoji: '🚀',
@@ -173,6 +174,19 @@ export const careers: Career[] = [
 
 export const skills: SkillGroup[] = [
   {
+    group: 'AI · Agent',
+    items: [
+      'LangGraph',
+      'Claude API',
+      'Claude Code',
+      'Google ADK',
+      'Gemini Enterprise',
+      'A2A',
+      'AWS Bedrock',
+      'RAG',
+    ],
+  },
+  {
     group: 'Frontend',
     items: [
       'React',
@@ -200,33 +214,30 @@ export const skills: SkillGroup[] = [
       'Docker / GHCR',
       'GitHub Actions',
       'Cloudflare',
+      'SCP (Samsung Cloud Platform)',
     ],
   },
   {
-    group: 'XR · AI · 기타',
-    items: [
-      'Unity (C#)',
-      'Photon',
-      'Vision Pro',
-      'Meta Quest 3',
-      'Claude API',
-      'AWS Bedrock',
-      'RAG',
-      'Vue',
-    ],
+    group: 'XR · 기타',
+    items: ['Unity (C#)', 'Photon', 'Vision Pro', 'Meta Quest 3', 'Vue'],
   },
 ];
 
 export const certs: Cert[] = [
+  { name: 'Claude Certified Developer – Foundations', date: '26.11' },
+  { name: 'Google Cloud Professional Cloud Developer', date: '26.11' },
+  { name: 'Google Cloud Partner Specialist – Gemini Enterprise Agent Development', date: '26.11' },
+  { name: 'Google Cloud Partner Specialist – Gemini Enterprise Deployment', date: '26.11' },
   { name: 'SAIL (Samsung AI Language) Test – IH', date: '26.06' },
   { name: 'AI Certificate Advanced', date: '26.04' },
   { name: 'AI Certificate Associate', date: '25.10' },
   { name: 'Samsung Cloud Platform Certified Cloud Business Leader', date: '23.04' },
-  { name: 'AWS Certified Solutions Architect – Associate', date: '22.08' },
+  { name: 'AWS Certified Solutions Architect – Associate (만료)', date: '22.08' },
   { name: 'SW검정 PROFESSIONAL (삼성SDS)', date: '21.02' },
 ];
 
 export const awards: Award[] = [
+  { text: '사내 IT석사 선발 — 연세대 인공지능융합대학원 인공지능컴퓨팅전공 (’27.03 입학)' },
   { text: '상위 고과 (’24년 상반기 ~ 현재)' },
   { text: '전사 신입사원 36명 개발 교육 멘토 (Frontend·Backend·CI/CD, ’25 상반기)' },
   { text: '대학생 알고리즘 특강 주강사 (’23·’25, 각 30여 명)' },
