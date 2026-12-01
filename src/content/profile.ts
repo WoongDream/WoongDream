@@ -24,7 +24,7 @@ export type Award = { text: string; href?: string; label?: string };
 
 export const hero = {
   badge: '삼성SDS · FDE (Forward Deployed Engineer)',
-  titleLines: ['깊게 파고들고,', '끝까지 만들어내는', 'FDE 박기웅입니다.'],
+  titleLines: ['안녕하세요,', 'FDE 박기웅입니다.'],
   highlightName: '박기웅',
   lead: [
     '연세대 수학과를 졸업하고 삼성SDS에서 6년째 제품을 만들고 있습니다.',
