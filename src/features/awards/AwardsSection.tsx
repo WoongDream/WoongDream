@@ -14,7 +14,14 @@ const AwardsSection = memo(() => {
           <ul css={listStyle}>
             {certs.map((c) => (
               <li key={c.name} css={certRowStyle}>
-                <span css={certNameStyle}>{c.name}</span>
+                <span css={certMainStyle}>
+                  <span css={certNameStyle}>{c.name}</span>
+                  {c.href && (
+                    <a css={awardLinkStyle} href={c.href} target="_blank" rel="noreferrer">
+                      Credly ↗
+                    </a>
+                  )}
+                </span>
                 <span css={certDateStyle}>{c.date}</span>
               </li>
             ))}
@@ -83,6 +90,13 @@ const certRowStyle = (theme: Theme) => css`
   padding: 12px 0;
   border-top: 1px solid ${theme.colors.border.secondary};
   font-size: ${theme.fontSize.sm};
+`;
+
+const certMainStyle = css`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
 `;
 
 const certNameStyle = (theme: Theme) => css`

@@ -18,7 +18,7 @@ export type Career = {
 
 export type SkillGroup = { group: string; items: string[] };
 
-export type Cert = { name: string; date: string };
+export type Cert = { name: string; date: string; href?: string };
 
 export type Award = { text: string; href?: string; label?: string };
 
@@ -224,15 +224,35 @@ export const skills: SkillGroup[] = [
 ];
 
 export const certs: Cert[] = [
-  { name: 'Claude Certified Developer – Foundations', date: '26.11' },
-  { name: 'Google Cloud Professional Cloud Developer', date: '26.11' },
-  { name: 'Google Cloud Partner Specialist – Gemini Enterprise Agent Development', date: '26.11' },
-  { name: 'Google Cloud Partner Specialist – Gemini Enterprise Deployment', date: '26.11' },
+  {
+    name: 'Claude Certified Developer – Foundations',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/3418551b-dc00-4739-ab73-e06ca7793d4e/public_url',
+  },
+  {
+    name: 'Google Cloud Professional Cloud Developer',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/7feb158d-21aa-4473-97d9-99f243c08681/public_url',
+  },
+  {
+    name: 'Google Cloud Partner Specialist – Gemini Enterprise Agent Development',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/0fda7d40-4a0b-423c-ae57-16e59111b17b/public_url',
+  },
+  {
+    name: 'Google Cloud Partner Specialist – Gemini Enterprise Deployment',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/cabc8ccf-2787-44c3-9b77-70b1bcc09380/public_url',
+  },
   { name: 'SAIL (Samsung AI Language) Test – IH', date: '26.06' },
   { name: 'AI Certificate Advanced', date: '26.04' },
   { name: 'AI Certificate Associate', date: '25.10' },
   { name: 'Samsung Cloud Platform Certified Cloud Business Leader', date: '23.04' },
-  { name: 'AWS Certified Solutions Architect – Associate (만료)', date: '22.08' },
+  {
+    name: 'AWS Certified Solutions Architect – Associate (만료)',
+    date: '22.08',
+    href: 'https://www.credly.com/badges/238e0826-f9a9-40ac-88e7-79f55b579b6b/public_url',
+  },
   { name: 'SW검정 PROFESSIONAL (삼성SDS)', date: '21.02' },
 ];
 
