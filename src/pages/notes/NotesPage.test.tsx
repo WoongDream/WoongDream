@@ -36,6 +36,8 @@ const sidebar = () => screen.getByRole('navigation', { name: '노트 목차' });
 describe('NotesPage', () => {
   afterEach(() => {
     document.title = '';
+    vi.restoreAllMocks();
+    localStorage.clear();
   });
 
   describe('/notes (홈)', () => {
@@ -224,6 +226,70 @@ describe('NotesPage', () => {
       fireEvent.click(screen.getByLabelText('메뉴 열기'));
       fireEvent.click(within(sidebar()).getByRole('link', { name: '소개' }));
       expect(screen.getByRole('heading', { level: 1, name: '소개' })).toBeInTheDocument();
+    });
+  });
+
+  describe('홈 링크 제거', () => {
+    it('href "/" 링크와 "홈으로" 텍스트가 없다', () => {
+      renderAt('/notes/alpha');
+      const homeLinks = screen
+        .queryAllByRole('link', { hidden: true })
+        .filter((el) => el.getAttribute('href') === '/');
+      expect(homeLinks).toHaveLength(0);
+      expect(screen.queryByText(/홈으로/)).not.toBeInTheDocument();
+    });
+  });
+
+  describe('사이드바 접기', () => {
+    const KEY = 'notes:sidebar-collapsed';
+
+    it('토글 버튼이 라벨과 aria-expanded 를 번갈아 바꾼다', () => {
+      renderAt('/notes/alpha');
+      const fold = screen.getByRole('button', { name: '사이드바 접기' });
+      expect(fold).toHaveAttribute('aria-expanded', 'true');
+      expect(fold).toHaveAttribute('aria-controls', 'notes-sidebar');
+      fireEvent.click(fold);
+      const unfold = screen.getByRole('button', { name: '사이드바 펼치기' });
+      expect(unfold).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(unfold);
+      expect(screen.getByRole('button', { name: '사이드바 접기' })).toHaveAttribute(
+        'aria-expanded',
+        'true',
+      );
+    });
+
+    it('접힘 상태를 localStorage 에 저장한다', () => {
+      renderAt('/notes/alpha');
+      fireEvent.click(screen.getByRole('button', { name: '사이드바 접기' }));
+      expect(localStorage.getItem(KEY)).toBe('1');
+      fireEvent.click(screen.getByRole('button', { name: '사이드바 펼치기' }));
+      expect(localStorage.getItem(KEY)).toBe('0');
+    });
+
+    it('localStorage 가 "1" 이면 접힌 상태로 시작한다', () => {
+      localStorage.setItem(KEY, '1');
+      renderAt('/notes/alpha');
+      expect(screen.getByRole('button', { name: '사이드바 펼치기' })).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      );
+    });
+
+    it('localStorage 읽기가 throw 해도 펼친 상태로 시작한다', () => {
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new Error('denied');
+      });
+      renderAt('/notes/alpha');
+      expect(screen.getByRole('button', { name: '사이드바 접기' })).toBeInTheDocument();
+    });
+
+    it('localStorage 쓰기가 throw 해도 토글은 동작한다', () => {
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('denied');
+      });
+      renderAt('/notes/alpha');
+      fireEvent.click(screen.getByRole('button', { name: '사이드바 접기' }));
+      expect(screen.getByRole('button', { name: '사이드바 펼치기' })).toBeInTheDocument();
     });
   });
 

@@ -8,9 +8,10 @@ import {
   asideTaglineStyle,
   backdropOpenStyle,
   backdropStyle,
-  backLinkStyle,
   burgerBarStyle,
   burgerStyle,
+  collapseButtonStyle,
+  asideCollapsedStyle,
   crumbLinkStyle,
   crumbSepStyle,
   crumbTitleStyle,
@@ -36,6 +37,8 @@ type NotesLayoutProps = {
   topic?: NoteTopic;
   page?: NotePage;
   drawerOpen: boolean;
+  sidebarCollapsed: boolean;
+  onToggleSidebar: () => void;
   onToggleDrawer: () => void;
   onCloseDrawer: () => void;
   setMainRef: (el: HTMLElement | null) => void;
@@ -48,6 +51,8 @@ const NotesLayout = memo(
     topic,
     page,
     drawerOpen,
+    sidebarCollapsed,
+    onToggleSidebar,
     onToggleDrawer,
     onCloseDrawer,
     setMainRef,
@@ -61,10 +66,10 @@ const NotesLayout = memo(
           aria-hidden
         />
 
-        <aside css={[asideStyle, drawerOpen && asideOpenStyle]}>
-          <Link css={backLinkStyle} to="/">
-            ← 홈으로
-          </Link>
+        <aside
+          id="notes-sidebar"
+          css={[asideStyle, sidebarCollapsed && asideCollapsedStyle, drawerOpen && asideOpenStyle]}
+        >
           <div css={asideHeadStyle}>
             <Link css={siteLinkStyle} to={notePath()} onClick={onCloseDrawer}>
               <span css={initialStyle} aria-hidden>
@@ -120,6 +125,28 @@ const NotesLayout = memo(
           <header css={docHeaderStyle}>
             <button css={burgerStyle} type="button" onClick={onToggleDrawer} aria-label="메뉴 열기">
               <span css={burgerBarStyle} />
+            </button>
+            <button
+              css={collapseButtonStyle}
+              type="button"
+              onClick={onToggleSidebar}
+              aria-label={sidebarCollapsed ? '사이드바 펼치기' : '사이드바 접기'}
+              aria-expanded={!sidebarCollapsed}
+              aria-controls="notes-sidebar"
+              title={sidebarCollapsed ? '사이드바 펼치기' : '사이드바 접기'}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <rect
+                  x="3"
+                  y="4"
+                  width="18"
+                  height="16"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path d="M9 4v16" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
             </button>
             <Link css={crumbLinkStyle} to={notePath()}>
               Notes

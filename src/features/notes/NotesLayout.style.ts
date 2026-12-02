@@ -41,6 +41,17 @@ export const asideStyle = (theme: Theme) => css`
   border-right: 1px solid ${theme.colors.border.primary};
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  transition:
+    width 0.22s ease,
+    border-color 0.22s ease;
+
+  ${media.drawerUp} {
+    /* 접히는 동안 안쪽 글자가 줄바꿈되지 않게 폭을 고정 */
+    & > * {
+      min-width: 270px;
+    }
+  }
 
   @media (max-width: 700px) {
     position: fixed;
@@ -56,24 +67,23 @@ export const asideStyle = (theme: Theme) => css`
   }
 `;
 
-export const asideOpenStyle = css`
-  @media (max-width: 700px) {
-    transform: translateX(0);
+// 데스크톱에서만 접힌다. 모바일은 드로어(asideOpenStyle)로 연다.
+export const asideCollapsedStyle = css`
+  ${media.drawerUp} {
+    width: 0;
+    border-right-color: transparent;
+    /* 접힌 목차의 링크로 탭 포커스가 가지 않게 */
+    visibility: hidden;
+    transition:
+      width 0.22s ease,
+      border-color 0.22s ease,
+      visibility 0s linear 0.22s;
   }
 `;
 
-export const backLinkStyle = (theme: Theme) => css`
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 20px 0;
-  font-size: ${theme.fontSize.xs};
-  font-weight: ${theme.fontWeight.semibold};
-  color: ${theme.colors.fg.secondary};
-  text-decoration: none;
-
-  &:hover {
-    color: ${theme.colors.accent.active};
+export const asideOpenStyle = css`
+  @media (max-width: 700px) {
+    transform: translateX(0);
   }
 `;
 
@@ -229,6 +239,30 @@ export const burgerStyle = (theme: Theme) => css`
   flex-shrink: 0;
 
   @media (max-width: 700px) {
+    display: inline-flex;
+  }
+`;
+
+export const collapseButtonStyle = (theme: Theme) => css`
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 6px 0 -8px;
+  border: none;
+  border-radius: ${theme.borderRadius.md};
+  background: transparent;
+  color: ${theme.colors.fg.tertiary};
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    background: ${theme.colors.bg.tertiary};
+    color: ${theme.colors.fg.primary};
+  }
+
+  ${media.drawerUp} {
     display: inline-flex;
   }
 `;

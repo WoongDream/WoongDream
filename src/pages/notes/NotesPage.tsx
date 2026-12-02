@@ -9,11 +9,23 @@ import NotesLayout, {
 } from '@/features/notes';
 import NotFoundPage from '@/pages/not-found';
 
+const SIDEBAR_KEY = 'notes:sidebar-collapsed';
+
+const readCollapsed = () => {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) === '1';
+  } catch {
+    // localStorage 접근 불가(프라이빗 모드 등) — 펼친 상태로 시작
+    return false;
+  }
+};
+
 // /notes · /notes/:topicSlug · /notes/:topicSlug/:pageSlug
 const NotesPage = memo(() => {
   const { topicSlug, pageSlug } = useParams();
   const { pathname, hash } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(readCollapsed);
   const mainRef = useRef<HTMLElement | null>(null);
 
   const topic = topicSlug ? findTopic(notesTree, topicSlug) : undefined;
@@ -39,6 +51,17 @@ const NotesPage = memo(() => {
   }, [topic, page]);
 
   const handleToggleDrawer = useCallback(() => setDrawerOpen((prev) => !prev), []);
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
+      } catch {
+        // 저장 실패는 무시 — 이번 방문 동안만 유지
+      }
+      return next;
+    });
+  }, []);
   const handleCloseDrawer = useCallback(() => setDrawerOpen(false), []);
   const setMainRef = useCallback((el: HTMLElement | null) => {
     mainRef.current = el;
@@ -54,6 +77,8 @@ const NotesPage = memo(() => {
       topic={topic}
       page={page}
       drawerOpen={drawerOpen}
+      sidebarCollapsed={sidebarCollapsed}
+      onToggleSidebar={handleToggleSidebar}
       onToggleDrawer={handleToggleDrawer}
       onCloseDrawer={handleCloseDrawer}
       setMainRef={setMainRef}
