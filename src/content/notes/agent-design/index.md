@@ -2,7 +2,7 @@
 title: 에이전트 설계
 summary: workflow와 agent를 구분하고, 가장 단순한 해법부터 시작해 필요할 때만 복잡도를 늘리는 Anthropic의 에이전트 설계 원칙
 order: 20
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 > LLM 애플리케이션을 만들 때 **workflow**(코드가 정한 경로)로 할지 **agent**(LLM이 스스로 정하는 경로)로 할지, 아니면 둘 다 필요 없는지부터 정한다. 기준은 Anthropic의 [Building effective agents](https://www.anthropic.com/research/building-effective-agents)(2024-12)다.
@@ -16,6 +16,7 @@ updated: 2026-11-12
 - **호출 한 번으로 충분한 경우가 많다**: retrieval과 in-context 예시로 다듬은 LLM 호출 하나면 되는 일이 많다.
 - **세 원칙**: 설계는 단순하게(simplicity), 계획 단계를 드러내 투명하게(transparency), 도구 인터페이스(ACI)는 문서와 테스트로 다듬는다.
 - **프레임워크는 나중에**: LLM API를 직접 쓰는 것부터 시작한다. 프레임워크를 쓰면 그 아래 코드를 이해하고 쓴다. 추상화가 실제 프롬프트와 응답을 가려 디버깅이 어려워질 수 있다.
+- **Agent Skills**: 한 종류의 일을 가르치는 폴더를 필요할 때만 불러온다 ([Agent Skills](/notes/agent-design/agent-skills))
 - **패턴**: prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, agents ([워크플로 패턴](/notes/agent-design/workflow-patterns))
 
 ## 언제 쓰나
