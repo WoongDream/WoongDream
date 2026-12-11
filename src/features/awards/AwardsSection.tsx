@@ -35,12 +35,14 @@ const AwardsSection = memo(() => {
                 <span css={markStyle} aria-hidden>
                   ◆
                 </span>
-                <span css={awardTextStyle}>{a.text}</span>
-                {a.href && (
-                  <a css={awardLinkStyle} href={a.href} target="_blank" rel="noreferrer">
-                    {a.label} ↗
-                  </a>
-                )}
+                <span css={awardMainStyle}>
+                  <span css={awardTextStyle}>{a.text}</span>
+                  {a.href && (
+                    <a css={awardLinkStyle} href={a.href} target="_blank" rel="noreferrer">
+                      {a.label} ↗
+                    </a>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
@@ -118,10 +120,19 @@ const awardRowStyle = (theme: Theme) => css`
   border-top: 1px solid ${theme.colors.border.secondary};
   font-size: ${theme.fontSize.sm};
   align-items: baseline;
+`;
+
+const awardMainStyle = css`
+  flex: 1;
+  min-width: 0;
+  display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
 `;
 
 const markStyle = (theme: Theme) => css`
+  flex-shrink: 0;
   color: ${theme.colors.accent.primary};
 `;
 
