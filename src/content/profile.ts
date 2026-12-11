@@ -18,18 +18,19 @@ export type Career = {
 
 export type SkillGroup = { group: string; items: string[] };
 
-export type Cert = { name: string; date: string };
+export type Cert = { name: string; date: string; href?: string };
 
 export type Award = { text: string; href?: string; label?: string };
 
 export const hero = {
-  badge: '삼성SDS · FE 중심 풀스택 개발자',
-  titleLines: ['깊게 파고들고,', '끝까지 만들어내는', '개발자 박기웅입니다.'],
+  badge: '삼성SDS · FDE (Forward Deployed Engineer)',
+  titleLines: ['안녕하세요,', 'FDE 박기웅입니다.'],
   highlightName: '박기웅',
   lead: [
     '연세대 수학과를 졸업하고 삼성SDS에서 6년째 제품을 만들고 있습니다.',
-    '프론트엔드를 깊게 다루면서도 백엔드·인프라·신기술까지 직접 손으로 구현하며,',
+    '고객의 문제 곁에서 제품·인프라·AI Agent까지 직접 손으로 구현하며',
     '끝까지 책임지는 것을 좋아합니다.',
+    '이제는 현장의 문제를 AI로 풀어내는 FDE로 성장하고 있습니다.',
   ],
 } as const;
 
@@ -39,11 +40,12 @@ export const navItems: NavItem[] = [
   { label: '개인 프로젝트', href: '#project' },
   { label: '역량', href: '#skills' },
   { label: '자격·수상', href: '#awards' },
+  { label: '노트', href: '/notes' },
 ];
 
 export const stats: Stat[] = [
   { value: '6', unit: '년차', label: '삼성SDS 재직' },
-  { value: '9', unit: '개+', label: '수행 프로젝트' },
+  { value: '10', unit: '개+', label: '수행 프로젝트' },
   { value: '2', unit: '개', label: '운영 중 개인 서비스' },
   { value: '5', unit: '개+', label: '경험한 기술 도메인' },
 ];
@@ -59,10 +61,10 @@ export const highlights: Highlight[] = [
     desc: '삼성커리어스 SW직무 인터뷰에 회사 대표로 참여했고, 2년 연속 상위 고과와 우수 그룹원 시상을 받았습니다.',
   },
   {
-    emoji: '⚡',
+    emoji: '🤖',
     tint: '#e0f5ff',
-    title: '프론트엔드 전문성',
-    desc: '케이뱅크 앱 공통팀에서 Anchor 역할을 맡아, 공통 컴포넌트 개발과 공통 인터랙션, a11y(접근성) 인증까지 직접 책임졌습니다.',
+    title: '현장에 닿는 AI Agent',
+    desc: 'LangGraph로 손익조회분석 Agent를 만들어 사내 메신저에 연동하고 파일럿을 오픈했습니다. Claude·Google Cloud 자격증을 취득했고, 사내 IT석사로 선발되어 AI 석사 과정을 밟습니다.',
   },
   {
     emoji: '🚀',
@@ -80,11 +82,19 @@ export const highlights: Highlight[] = [
 
 export const careers: Career[] = [
   {
-    period: '26.06 — 현재',
+    period: '26.09 — 현재',
+    client: '경영지원팀 AX 과제',
+    name: '손익조회분석 Agent',
+    role: 'AI Agent',
+    desc: '사람이 ERP 원장을 엑셀로 가공해 처리하던 손익 조회·분석을 AI Agent로 자동화했습니다. 경영지원팀과 C레벨 임원이 Knox Messenger로 "24년 영업이익이 가장 낮은 사업부 3개는?"처럼 묻고 답을 받습니다. 1차 조회 Agent는 26년 11월 파일럿을 오픈해 피드백을 반영하며 개선하고 있고, 2차 분석 Agent(손익 집계 → 분석 포인트 도출 → 세부 분석 → 보고서 작성)는 PoC 중입니다.',
+    tech: ['LangGraph', 'AI Agent', 'SCP', 'Knox Messenger'],
+  },
+  {
+    period: '26.06 — 26.08',
     client: 'MSP공통실행그룹',
     name: 'MG새마을금고 차세대 제안',
     role: '제안',
-    desc: 'MG새마을금고 계정계 차세대 프로젝트 제안 업무를 수행하고 있습니다.',
+    desc: 'MG새마을금고 계정계 차세대 프로젝트 제안 업무를 수행했습니다.',
     tech: ['제안', '아키텍처'],
   },
   {
@@ -164,6 +174,19 @@ export const careers: Career[] = [
 
 export const skills: SkillGroup[] = [
   {
+    group: 'AI · Agent',
+    items: [
+      'LangGraph',
+      'Claude API',
+      'Claude Code',
+      'Google ADK',
+      'Gemini Enterprise',
+      'A2A',
+      'AWS Bedrock',
+      'RAG',
+    ],
+  },
+  {
     group: 'Frontend',
     items: [
       'React',
@@ -191,33 +214,55 @@ export const skills: SkillGroup[] = [
       'Docker / GHCR',
       'GitHub Actions',
       'Cloudflare',
+      'SCP (Samsung Cloud Platform)',
     ],
   },
   {
-    group: 'XR · AI · 기타',
-    items: [
-      'Unity (C#)',
-      'Photon',
-      'Vision Pro',
-      'Meta Quest 3',
-      'Claude API',
-      'AWS Bedrock',
-      'RAG',
-      'Vue',
-    ],
+    group: 'XR · 기타',
+    items: ['Unity (C#)', 'Photon', 'Vision Pro', 'Meta Quest 3', 'Vue'],
   },
 ];
 
 export const certs: Cert[] = [
+  {
+    name: 'Google Cloud Gemini Enterprise Forward Deployed Engineer Bootcamp',
+    date: '26.12',
+    href: 'https://www.credly.com/badges/a3669ba0-4582-45f6-9fb1-0a5c2a391afe/public_url',
+  },
+  {
+    name: 'Claude Certified Developer – Foundations',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/3418551b-dc00-4739-ab73-e06ca7793d4e/public_url',
+  },
+  {
+    name: 'Google Cloud Professional Cloud Developer',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/7feb158d-21aa-4473-97d9-99f243c08681/public_url',
+  },
+  {
+    name: 'Google Cloud Partner Specialist – Gemini Enterprise Agent Development',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/0fda7d40-4a0b-423c-ae57-16e59111b17b/public_url',
+  },
+  {
+    name: 'Google Cloud Partner Specialist – Gemini Enterprise Deployment',
+    date: '26.11',
+    href: 'https://www.credly.com/badges/cabc8ccf-2787-44c3-9b77-70b1bcc09380/public_url',
+  },
   { name: 'SAIL (Samsung AI Language) Test – IH', date: '26.06' },
   { name: 'AI Certificate Advanced', date: '26.04' },
   { name: 'AI Certificate Associate', date: '25.10' },
   { name: 'Samsung Cloud Platform Certified Cloud Business Leader', date: '23.04' },
-  { name: 'AWS Certified Solutions Architect – Associate', date: '22.08' },
+  {
+    name: 'AWS Certified Solutions Architect – Associate (만료)',
+    date: '22.08',
+    href: 'https://www.credly.com/badges/238e0826-f9a9-40ac-88e7-79f55b579b6b/public_url',
+  },
   { name: 'SW검정 PROFESSIONAL (삼성SDS)', date: '21.02' },
 ];
 
 export const awards: Award[] = [
+  { text: '사내 IT석사 선발 — 연세대 인공지능융합대학원 인공지능컴퓨팅전공 (’27.03 입학)' },
   { text: '상위 고과 (’24년 상반기 ~ 현재)' },
   { text: '전사 신입사원 36명 개발 교육 멘토 (Frontend·Backend·CI/CD, ’25 상반기)' },
   { text: '대학생 알고리즘 특강 주강사 (’23·’25, 각 30여 명)' },
