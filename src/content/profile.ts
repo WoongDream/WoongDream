@@ -225,6 +225,11 @@ export const skills: SkillGroup[] = [
 
 export const certs: Cert[] = [
   {
+    name: 'Google Cloud Gemini Enterprise Forward Deployed Engineer Bootcamp',
+    date: '26.12',
+    href: 'https://www.credly.com/badges/a3669ba0-4582-45f6-9fb1-0a5c2a391afe/public_url',
+  },
+  {
     name: 'Claude Certified Developer – Foundations',
     date: '26.11',
     href: 'https://www.credly.com/badges/3418551b-dc00-4739-ab73-e06ca7793d4e/public_url',
